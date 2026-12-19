@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaScope – image metadata &amp; GPS extractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>MetaScope</h1>
+    <p>Extract EXIF and GPS metadata from photos, right in your browser. Nothing is uploaded.</p>
+  </header>
+
+  <main>
+    <section class="input" aria-label="Upload images">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" multiple>
+        <span class="drop-title">Drop photos here</span>
+        <span class="drop-sub">JPEG, PNG, TIFF, WebP, HEIC · or click to choose</span>
+      </label>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="batch-actions" id="batchActions" hidden>
+      <button type="button" class="ghost" id="exportAllJson">Export all as JSON</button>
+      <button type="button" class="ghost" id="exportAllCsv">Export all as CSV</button>
+    </div>
+
+    <section id="results" aria-label="Results"></section>
+  </main>
+
+  <footer>
+    Metadata can reveal where and when a photo was taken. Strip EXIF/GPS data before sharing
+    photos publicly if you'd rather keep that private.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.min.js"></script>
+  <script src="hashing.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
